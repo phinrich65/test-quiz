@@ -8,25 +8,25 @@
 </head>
 <body>
 
-    <h1>Welkom bij mijn quiz!</h1>
-    <p>Test je kennis met deze eerste vraag.</p>
+    <h1>Welkom to this test quiz!</h1>
+    <p>First question</p>
 
-    <h2>Wat is de hoofdstad van Nederland?</h2>
+    <h2>Where should you store your data after your computational researchproject at Sneellius is ready?</h2>
 
-    <button onclick="checkAnswer('Amsterdam')">Amsterdam</button>
-    <button onclick="checkAnswer('Rotterdam')">Rotterdam</button>
-    <button onclick="checkAnswer('Utrecht')">Utrecht</button>
+    <button onclick="checkAnswer('scratch')">Leave it on scratch</button>
+    <button onclick="checkAnswer('personal')">In your personal directory</button>
+    <button onclick="checkAnswer('repository')">add metadata and deposit it in a repository</button>
 
     <p id="result"></p>
 
     <script>
         function checkAnswer(answer) {
-            if (answer === 'Amsterdam') {
+            if (answer === 'scratch') {
                 document.getElementById('result').textContent =
-                    'Goed gedaan! Dat is correct.';
+                    'incorrect. Scratch space is only for temporary files';
             } else {
                 document.getElementById('result').textContent =
-                    'Helaas, probeer het nog eens.';
+                    'Try again!';
             }
         }
     </script>
