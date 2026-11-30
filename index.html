@@ -19,21 +19,21 @@
 
     <p id="result"></p>
 
-    <script>
-        function checkAnswer(answer) {
+    <script>  function checkAnswer(answer) {
+
             if (answer === 'scratch') {
                 document.getElementById('result').textContent =
-                    'incorrect. Scratch space is only for temporary files';
+                    'Incorrect. Scratch space is only for temporary files';
+
             } else if (answer === 'personal') {
                 document.getElementById('result').textContent =
                     'Sorry. Your personal space is not intended for long term storage';
-            
-         } else {
-                document.getElementById('result').textContent =
-                    'Try again!';
-            }
 
-            
+            } else if (answer === 'repository') {
+                document.getElementById('result').textContent =
+                    'Correct! Add metadata and deposit your data in a repository';
+
+            }
         }
     </script>
 
