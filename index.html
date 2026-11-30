@@ -24,10 +24,16 @@
             if (answer === 'scratch') {
                 document.getElementById('result').textContent =
                     'incorrect. Scratch space is only for temporary files';
-            } else {
+            } else if{
+                document.getElementById('personal').textContent =
+                    'Sorry. Your personal space is not intended for long term storage';
+            
+         } else {
                 document.getElementById('result').textContent =
                     'Try again!';
             }
+
+            
         }
     </script>
 
