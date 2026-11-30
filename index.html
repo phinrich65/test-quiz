@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijn eerste quiz</title>
+</head>
+<body>
+
+    <h1>Welkom bij mijn quiz!</h1>
+    <p>Test je kennis met deze eerste vraag.</p>
+
+    <h2>Wat is de hoofdstad van Nederland?</h2>
+
+    <button onclick="checkAnswer('Amsterdam')">Amsterdam</button>
+    <button onclick="checkAnswer('Rotterdam')">Rotterdam</button>
+    <button onclick="checkAnswer('Utrecht')">Utrecht</button>
+
+    <p id="result"></p>
+
+    <script>
+        function checkAnswer(answer) {
+            if (answer === 'Amsterdam') {
+                document.getElementById('result').textContent =
+                    'Goed gedaan! Dat is correct.';
+            } else {
+                document.getElementById('result').textContent =
+                    'Helaas, probeer het nog eens.';
+            }
+        }
+    </script>
+
+</body>
+</html>
