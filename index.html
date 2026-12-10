@@ -6,36 +6,204 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mijn eerste quiz</title>
 </head>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+      background: #fff;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .quiz-container {
+      background: #f9f9f9;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .question {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    .question:last-child {
+      border-bottom: none;
+      margin-bottom: 1rem;
+    }
+    h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: #444;
+    }
+    label {
+      display: block;
+      margin: 0.5rem 0;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    input[type="radio"] {
+      margin-right: 0.5rem;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .feedback {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .correct {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .incorrect {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    #resultaat {
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
 <body>
 
-    <h1>Welkom to this test quiz!</h1>
-    <p>First question</p>
+  <h1>Mijn Quiz</h1>
 
-    <h2>Where should you store your data after your computational researchproject at Snellius is ready?</h2>
+  <div id="quiz" class="quiz-container">
+    <!-- De vragen worden hier door JavaScript in geladen -->
+  </div>
 
-    <button onclick="checkAnswer('scratch')">Leave it on scratch</button>
-    <button onclick="checkAnswer('personal')">In your personal directory</button>
-    <button onclick="checkAnswer('repository')">add metadata and deposit it in a repository</button>
+  <button id="submitBtn">Antwoord controleren</button>
 
-    <p id="result"></p>
+  <div id="resultaat" class="feedback" style="display:none;"></div>
 
-    <script>  function checkAnswer(answer) {
+  <script>
+    // Hier definieer ik de vragen, opties en het juiste antwoord
+    const vragen = [
+      {
+        vraag: "Welke kleur heeft een rijpe banaan?",
+        opties: ["Blauw", "Geel", "Rood", "Groen"],
+        correct: 1 // index van het juiste antwoord in de opties-array
+      },
+      {
+        vraag: "Wat is 2 + 2?",
+        opties: ["3", "4", "5", "22"],
+        correct: 1
+      },
+      {
+        vraag: "Welke taal wordt gebruikt om webpagina's op te bouwen?",
+        opties: ["Python", "HTML", "Java", "C++"],
+        correct: 1
+      },
+      {
+        vraag: "Welke planeet staat het dichtst bij de zon?",
+        opties: ["Venus", "Aarde", "Mercurius", "Mars"],
+        correct: 2
+      }
+    ];
 
-            if (answer === 'scratch') {
-                document.getElementById('result').textContent =
-                    'Incorrect. Scratch space is only for temporary files';
+    const quizContainer = document.getElementById("quiz");
+    const submitBtn = document.getElementById("submitBtn");
+    const resultaat = document.getElementById("resultaat");
 
-            } else if (answer === 'personal') {
-                document.getElementById('result').textContent =
-                    'Sorry. Your personal space is not intended for long term storage';
+    // Bouw de quiz op in het HTML-document
+    function renderQuiz() {
+      quizContainer.innerHTML = "";
 
-            } else if (answer === 'repository') {
-                document.getElementById('result').textContent =
-                    'Correct! In a repository, data is preserve, easier to find and reuse, and it supports collaboration and reproducibility, and give proper credits';
+      vragen.forEach((v, index) => {
+        const questionDiv = document.createElement("div");
+        questionDiv.className = "question";
+        questionDiv.dataset.index = index;
 
-            }
+        const heading = document.createElement("h3");
+        heading.textContent = `${index + 1}. ${v.vraag}`;
+        questionDiv.appendChild(heading);
+
+        v.opties.forEach((optie, i) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `vraag-${index}`; // elke vraag heeft een eigen groep
+          input.value = i;
+          label.appendChild(input);
+          label.append(document.createTextNode(" " + optie));
+          questionDiv.appendChild(label);
+        });
+
+        quizContainer.appendChild(questionDiv);
+      });
+    }
+
+    // Controleer alle antwoorden en toon feedback
+    function controleer() {
+      let score = 0;
+
+      vragen.forEach((v, index) => {
+        const selected = document.querySelector(`input[name="vraag-${index}"]:checked`);
+        const questionDiv = document.querySelector(`[data-index="${index}"]`);
+
+        // Verwijder eventuele oude feedback voor deze vraag
+        const oldFeedback = questionDiv.querySelector(".feedback");
+        if (oldFeedback) {
+          oldFeedback.remove();
         }
-    </script>
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+
+        if (!selected) {
+          fb.textContent = "Geen antwoord geselecteerd.";
+          fb.classList.add("incorrect");
+          questionDiv.appendChild(fb);
+          return;
+        }
+
+        const antwoordIndex = parseInt(selected.value, 10);
+
+        if (antwoordIndex === v.correct) {
+          score++;
+          fb.textContent = "Juist! ✓";
+          fb.classList.add("correct");
+        } else {
+          fb.textContent = `Fout. Het juiste antwoord is: ${v.opties[v.correct]} ✗`;
+          fb.classList.add("incorrect");
+        }
+
+        questionDiv.appendChild(fb);
+      });
+
+      resultaat.style.display = "block";
+      resultaat.textContent = `Je hebt ${score} van de ${vragen.length} vragen goed.`;
+
+      submitBtn.disabled = true;
+    }
+
+    renderQuiz();
+    submitBtn.addEventListener("click", controleer);
+  </script>
 
 </body>
+
+
+
 </html>
